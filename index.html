@@ -98,6 +98,36 @@ function showLove() {
   document.getElementById("message").style.display = "block";
 }
 </script>
+<style>
+.falling-heart {
+  position: fixed;
+  top: -30px;
+  font-size: 25px;
+  animation: fall 5s linear forwards;
+  pointer-events: none;
+  z-index: 999;
+}
 
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+</style>
+
+<script>
+setInterval(function() {
+  let heart = document.createElement("div");
+  heart.className = "falling-heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(heart);
+
+  setTimeout(function() {
+    heart.remove();
+  }, 5000);
+}, 500);
+</script>
 </body>
 </html>
